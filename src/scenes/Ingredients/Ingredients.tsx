@@ -1,5 +1,4 @@
 import React from 'react';
-import { useStyles } from './useStyles';
 import Item from '../../interfaces/Item';
 import Action from '../../interfaces/Action';
 
@@ -9,7 +8,6 @@ interface Props {
 }
 
 const Ingredients = (props: Props) => {
-    const classes = useStyles();
     const { items, onHandleClick } = props;
     const instructions = 'Click +1 to restock the inventory.';
     const title = 'Ingredients';
@@ -27,15 +25,15 @@ const Ingredients = (props: Props) => {
         const buttonId = `button${element.id}`;
         indents.push(
             <div key={element.id}>
-                <button id={buttonId} className={classes.button} onClick={handleClick(element)}>{element.name}</button>
+                <button id={buttonId} className="ingredient-button" onClick={handleClick(element)}>{element.name}</button>
             </div>
         )
     });
 
     return (
-        <div className={classes.box}>
+        <div className="panel">
             <h1>{title}</h1>
-            <h2 className={classes.subtitle}>{subtitle}</h2>
+            <h2 className="subtitle">{subtitle}</h2>
             {
                 indents.length > 0 ? (
                     indents

@@ -1,8 +1,8 @@
 import React from 'react';
-import AppBar from '@material-ui/core/AppBar';
-import Toolbar from '@material-ui/core/Toolbar';
-import Typography from '@material-ui/core/Typography';
-import { useStyles } from './useStyles';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import './styles.css';
 // interfaces
 import Action from './interfaces/Action';
 import Ingredient from './interfaces/Ingredient';
@@ -18,7 +18,6 @@ import ItemService from './services/ItemService';
 import DrinksService from './services/DrinksService';
 
 const App: React.FC = () => {
-  const classes = useStyles();
   const defaultItems: Item[] = [];
   const [items, setItems] = React.useState(defaultItems);
 
@@ -92,17 +91,17 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className={classes.app}>
-      <AppBar position="static" className={classes.appBar}>
+    <div>
+      <AppBar position="static" sx={{ backgroundColor: 'gray' }}>
         <Toolbar>
-          <Typography variant="h6" className={classes.title}>Barista-Matic</Typography>
+          <Typography variant="h6" sx={{ flexGrow: 1 }}>Barista-Matic</Typography>
         </Toolbar>
       </AppBar>
       <Sale sale={sale} items={items} />
       <Drinks drinks={drinks} items={items} onHandleClick={handleDrinks} />
       <InventoryList items={items} />
       <Ingredients items={items} onHandleClick={handleIngredients} />
-    </div >
+    </div>
   );
 }
 

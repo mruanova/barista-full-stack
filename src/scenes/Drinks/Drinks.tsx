@@ -1,5 +1,4 @@
 import React from 'react';
-import { useStyles } from './useStyles';
 import Drink from '../../interfaces/Drink';
 import Item from '../../interfaces/Item';
 import { isAvailable } from '../../utilities/isAvailable';
@@ -21,7 +20,6 @@ interface Props {
 }
 
 const Drinks = (props: Props) => {
-    const classes = useStyles();
     const { drinks, items, onHandleClick } = props;
     const indents: any[] = [];
     const instructions = 'Click +1 to restock the inventory.';
@@ -43,18 +41,18 @@ const Drinks = (props: Props) => {
         const available = isAvailable(drink, items);
         if (available) {
             indents.push(
-                <div className={classes.button} key={index} onClick={handleClick(drink)}>
-                    <div className={classes.name}>{drink.name}</div>
-                    <div className={classes.cost}>${drink.cost.toFixed(2)}</div>
+                <div className="drink-option" key={index} onClick={handleClick(drink)}>
+                    <div className="drink-name">{drink.name}</div>
+                    <div className="drink-cost">${drink.cost.toFixed(2)}</div>
                 </div>
             )
         }
     });
 
     return (
-        <div className={classes.box}>
+        <div className="panel">
             <h1>{title}</h1>
-            <h2 className={classes.subtitle}>{subtitle}</h2>
+            <h2 className="subtitle">{subtitle}</h2>
             {
                 indents.length > 0 ? (
                     indents

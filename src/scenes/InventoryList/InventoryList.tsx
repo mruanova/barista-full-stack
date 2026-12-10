@@ -1,5 +1,4 @@
 import React from 'react';
-import { useStyles } from './useStyles';
 import Item from '../../interfaces/Item';
 
 interface Props {
@@ -7,7 +6,6 @@ interface Props {
 }
 
 const InventoryList = (props: Props) => {
-    const classes = useStyles();
     const { items } = props;
     const instructions = 'Click +1 to restock the inventory.';
     const title = 'Inventory';
@@ -16,18 +14,18 @@ const InventoryList = (props: Props) => {
 
     items.forEach((element: Item, index) => {
         indents.push(
-            <div key={index} className={classes.row}>
-                <div className={classes.name}>{element.name} </div>
-                <div className={classes.cost}>${element.cost.toFixed(2)}</div>
-                <div className={classes.units}>{element.units}</div>
+            <div key={index} className="inventory-row">
+                <div className="inventory-item-name">{element.name} </div>
+                <div className="inventory-cost">${element.cost.toFixed(2)}</div>
+                <div className="inventory-units">{element.units}</div>
             </div>
         )
     });
 
     return (
-        <div className={classes.box}>
+        <div className="panel">
             <h1>{title}</h1>
-            <h2 className={classes.subtitle}>{subtitle}</h2>
+            <h2 className="subtitle">{subtitle}</h2>
             {
                 indents.length > 0 ? (
                     indents

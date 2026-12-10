@@ -1,0 +1,90 @@
+.panel {
+  border: 1px solid white;
+  width: 240px;
+  min-height: 420px;
+  display: inline-block;
+  padding-left: 30px;
+  padding-right: 30px;
+  vertical-align: top;
+  margin: 10px;
+}
+
+.subtitle {
+  color: goldenrod;
+}
+
+.sale-row {
+  margin-bottom: 10px;
+}
+
+.sale-item-name,
+.inventory-item-name {
+  display: inline-block;
+  width: 140px;
+}
+
+.sale-units {
+  display: inline-block;
+  width: 45px;
+}
+
+.sale-cost {
+  display: inline-block;
+  margin-right: 5px;
+  width: 50px;
+}
+
+.inventory-row {
+  margin-bottom: 14px;
+}
+
+.inventory-cost {
+  display: inline-block;
+  margin-right: 5px;
+  width: 45px;
+}
+
+.inventory-units {
+  display: inline-block;
+  text-align: right;
+  width: 50px;
+}
+
+.drink-option {
+  border: 1px solid white;
+  cursor: pointer;
+  height: 22px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.drink-option:hover {
+  color: black;
+  background: white;
+}
+
+.drink-name {
+  display: inline-block;
+  width: 125px;
+}
+
+.drink-cost {
+  display: inline-block;
+  text-align: right;
+  width: 90px;
+}
+
+.ingredient-button {
+  background-color: goldenrod;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  margin-top: 10px;
+  text-transform: uppercase;
+  height: 22px;
+  width: 240px;
+}
+
+.ingredient-button:hover {
+  text-decoration: underline;
+}
